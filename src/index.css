@@ -1,1 +1,11 @@
 @import "tailwindcss";
+
+@theme {
+  --animate-liquid: liquid 0.5s ease-out;
+
+  @keyframes liquid {
+    40% {
+      transform: scale(1.18, 0.88);
+    }
+  }
+}
