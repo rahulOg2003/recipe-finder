@@ -12,20 +12,30 @@ export function useFetch(url){
 
         if(!url){
         setLoading(false)
+        setData(null)
         return
     } 
 
     setLoading(true);
+    setError(null)
+
+    let ignore = false
 
 
         async function fetchUrl() {
             try{
                 const response = await client.get(url)
-                setData(response.data)
-                setLoading(false)
+                if(!ignore){
+                    setData(response.data)
+                    setLoading(false)
+                }
+                
             }catch(e){
-                setError("Failed to load")
-                setLoading(false)
+                if(!ignore){
+                    setError("Failed to load")
+                    setLoading(false)
+                }
+                
             }
 
 
@@ -33,6 +43,7 @@ export function useFetch(url){
         }
         
         fetchUrl()
+        return () => { ignore = true }
     },[url])
 
     return({data,loading,error})
