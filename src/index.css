@@ -2,10 +2,18 @@
 
 @theme {
   --animate-liquid: liquid 0.5s ease-out;
+  --animate-rise: rise 0.6s ease-out backwards;
 
   @keyframes liquid {
     40% {
       transform: scale(1.18, 0.88);
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
     }
   }
 }
