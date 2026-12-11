@@ -9,7 +9,8 @@ function RecipeCard({ meal }) {
 
 
     return (
-        <div className="group relative min-w-0">
+        <div className="group relative isolate min-w-0">
+            {/* isolate keeps the heart's z-10 inside the card, so it scrolls under the sticky header */}
 
             
             <span aria-hidden="true" className="pointer-events-none absolute -inset-1 rounded-[1.25rem] bg-gradient-to-br from-orange-300/40 via-rose-300/40 to-fuchsia-300/40 opacity-0 blur-lg transition-opacity duration-500 group-hover:opacity-100 group-focus-within:opacity-100 motion-reduce:transition-none sm:rounded-[1.5rem]" />

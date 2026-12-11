@@ -1,9 +1,23 @@
 import {createContext,useContext,useState} from 'react'
+import {useEffect} from 'react'
 
 const FavouritesContext = createContext(null);
 
 export function FavouritesProvider({children}){
-    const[favourites,setFavourites] = useState([])
+    const[favourites,setFavourites] = useState(()=>{
+        try{
+            const saved = localStorage.getItem("favourites")
+            return saved? JSON.parse(saved):[]
+        }catch{
+            return []
+        }
+    })
+
+    useEffect(()=>{
+        localStorage.setItem("favourites",JSON.stringify(favourites))
+    },[favourites])
+
+
 
     function addFavourite(meal) {
       

@@ -103,7 +103,7 @@ function RecipeDetail() {
                     <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/20 via-transparent to-transparent" />
 
                     <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-3 p-4 sm:p-6">
-                        <h1 className="text-balance text-2xl font-extrabold tracking-tight text-white drop-shadow-md sm:text-4xl">
+                        <h1 className="min-w-0 text-balance break-words text-xl font-extrabold tracking-tight text-white drop-shadow-md sm:text-4xl">
                             {recipe.strMeal}
                         </h1>
 
@@ -151,12 +151,13 @@ function RecipeDetail() {
                     {ingredients.map((ingredient) => (
                         <li
                             key={ingredient}
-                            className="flex min-w-0 items-center gap-2 rounded-full border border-white/60 bg-white/40 px-3 py-1.5 text-sm font-medium text-rose-900 shadow-sm shadow-rose-500/5 backdrop-blur-xl backdrop-saturate-150 transition duration-300 hover:-translate-y-0.5 hover:bg-white/60 hover:shadow-md hover:shadow-rose-500/15 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                            className="flex min-w-0 items-start gap-2 rounded-2xl border border-white/60 bg-white/40 px-3 py-1.5 text-sm font-medium text-rose-900 shadow-sm shadow-rose-500/5 backdrop-blur-xl backdrop-saturate-150 transition duration-300 hover:-translate-y-0.5 hover:bg-white/60 hover:shadow-md hover:shadow-rose-500/15 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                         >
-                            <span aria-hidden="true" className="flex size-4 shrink-0 items-center justify-center rounded-full bg-rose-400/20 text-[10px] text-rose-600">
+                            <span aria-hidden="true" className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-rose-400/20 text-[10px] text-rose-600">
                                 ✓
                             </span>
-                            <span className="min-w-0 truncate">{ingredient}</span>
+                            {/* wraps instead of truncating, so long measures stay readable at 360px */}
+                            <span className="min-w-0 break-words">{ingredient}</span>
                         </li>
                     ))}
                 </ul>
