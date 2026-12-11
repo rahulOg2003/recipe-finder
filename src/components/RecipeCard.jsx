@@ -1,20 +1,25 @@
 import { Link } from "react-router-dom";
+import {useFavourites} from '../context/FavouritesContext'
 
 function RecipeCard({ meal }) {
 
-    // group: the whole card is one hover/focus target, so the bloom,
-    // image and title can all react together
+    const{isFavourite,addFavourite,removeFavourite} = useFavourites()
+
+    const saved = isFavourite(meal.idMeal)
+
+
     return (
         <div className="group relative min-w-0">
 
-            {/* soft colour bloom behind the glass, brightens on hover/focus */}
+            
             <span aria-hidden="true" className="pointer-events-none absolute -inset-1 rounded-[1.25rem] bg-gradient-to-br from-orange-300/40 via-rose-300/40 to-fuchsia-300/40 opacity-0 blur-lg transition-opacity duration-500 group-hover:opacity-100 group-focus-within:opacity-100 motion-reduce:transition-none sm:rounded-[1.5rem]" />
 
             <Link
                 to={`/recipe/${meal.idMeal}`}
                 className="relative flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-white/60 bg-white/30 shadow-lg shadow-rose-500/10 backdrop-blur-xl backdrop-saturate-150 transition duration-300 outline-none hover:-translate-y-1 hover:bg-white/45 hover:shadow-xl hover:shadow-rose-500/20 focus-visible:border-white/80 focus-visible:bg-white/45 focus-visible:ring-2 focus-visible:ring-rose-400/60 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:rounded-2xl"
             >
-                {/* fixed ratio keeps every card the same height, however long the name */}
+                
+                
                 <div className="relative aspect-[4/3] w-full overflow-hidden">
                     <img
                         src={meal.strMealThumb}
@@ -22,7 +27,7 @@ function RecipeCard({ meal }) {
                         loading="lazy"
                         className="size-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                     />
-                    {/* glass sheen along the top edge of the photo */}
+                    
                     <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/30 via-transparent to-rose-950/20" />
                 </div>
 
@@ -35,6 +40,20 @@ function RecipeCard({ meal }) {
                     </span>
                 </div>
             </Link>
+            {/* glass heart pinned over the photo; sits outside the Link so it never navigates */}
+            <button
+                type="button"
+                onClick={() => saved ? removeFavourite(meal.idMeal) : addFavourite(meal)}
+                aria-label={saved ? "Remove from favourites" : "Add to favourites"}
+                aria-pressed={saved}
+                className={`absolute right-2 top-2 z-10 grid size-10 place-items-center rounded-full border text-xl leading-none shadow-lg backdrop-blur-xl backdrop-saturate-150 transition duration-300 outline-none hover:scale-110 focus-visible:ring-2 focus-visible:ring-rose-400/60 active:animate-liquid motion-reduce:transition-none motion-reduce:hover:scale-100 motion-reduce:active:animate-none sm:right-3 sm:top-3 ${
+                    saved
+                        ? "border-white/80 bg-white/60 text-rose-500 shadow-rose-500/30"
+                        : "border-white/60 bg-white/30 text-rose-900/70 shadow-rose-500/10 hover:bg-white/50 hover:text-rose-500"
+                }`}
+            >
+                <span aria-hidden="true">{saved ? "♥" : "♡"}</span>
+            </button>
         </div>
     )
 
