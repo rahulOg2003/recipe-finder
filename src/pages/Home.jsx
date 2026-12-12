@@ -1,5 +1,5 @@
 import {useFetch} from '../hooks/useFetch'
-import {searchUrl} from '../api/recipes'
+import {searchUrl,categoryUrl} from '../api/recipes'
 import {useState,useRef,useEffect} from'react'
 import { useDebounce } from "../hooks/useDebounce";
 import RecipeCard from '../components/RecipeCard'
@@ -22,16 +22,27 @@ function Home() {
 
     const [query,setQuery] = useState("")
     const debouncedQuery = useDebounce(query,300)
-    const {data,loading,error} = useFetch(debouncedQuery?searchUrl(debouncedQuery):null)
-    const inputRef = useRef(null)
     const [searchParams,setSearchParams] = useSearchParams()
 
     const category = searchParams.get("category")
 
+    let url = null
+    if(debouncedQuery) {
+        url = searchUrl(debouncedQuery)
+    }else if (category) {
+        url = categoryUrl(category)
+    }
+
+    const {data,loading,error} = useFetch(url)
+    const inputRef = useRef(null)
+    
+
     function selectCategory(name) {
         if(name===category){
             setSearchParams({})
+            
         }else{
+            setQuery("")
             setSearchParams({ category: name })
         }
     }
@@ -44,9 +55,9 @@ function Home() {
 
     let content
 
-    if(!debouncedQuery){
+    if(!debouncedQuery && !category){
         // nothing to show until there is a search
-        content = null
+        content = (<p>Nothing to show</p>)
     }else if (loading) {
         // skeleton cards in the shape of the real ones
         content = (
@@ -77,7 +88,7 @@ function Home() {
         content = (
             <div className="flex w-full min-w-0 flex-col items-center gap-3 text-center">
                 <StateNote>
-                    Nothing matched “<span className="break-words font-semibold text-rose-900/80">{debouncedQuery}</span>”. Try another search
+                    Nothing matched “<span className="break-words font-semibold text-rose-900/80">{debouncedQuery || category}</span>”. Try another search
                 </StateNote>
             </div>
         )
@@ -111,7 +122,9 @@ function Home() {
                     type='text'
                     placeholder='Search Recipes'
                     value={query}
-                    onChange={(e)=>setQuery(e.target.value)}
+                    onChange={(e)=>{setQuery(e.target.value)
+                        setSearchParams({})}
+                    }
                     className="relative w-full min-w-0 rounded-xl border border-white/60 bg-white/30 py-2.5 pl-10 pr-3 text-left text-base font-medium text-rose-950 shadow-lg shadow-rose-500/10 backdrop-blur-xl backdrop-saturate-150 transition duration-300 outline-none placeholder:font-normal placeholder:text-rose-900/40 hover:bg-white/40 focus:border-white/80 focus:bg-white/45 focus:shadow-xl focus:shadow-rose-500/20 motion-reduce:transition-none sm:rounded-2xl sm:py-3 sm:pl-12 sm:pr-4"
                 />
             </div>
