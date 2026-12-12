@@ -3,29 +3,8 @@ import {searchUrl} from '../api/recipes'
 import {useState,useRef,useEffect} from'react'
 import { useDebounce } from "../hooks/useDebounce";
 import RecipeCard from '../components/RecipeCard'
-
-// partial-name searches, so each one lands on real meals
-const SUGGESTIONS = ["Chicken", "Pasta", "Curry", "Soup", "Pie"]
-
-// tappable glass pills: the empty states hand you a search instead of
-// only telling you there is nothing here. flex-wrap lets them stack
-// to two or three rows at 360px.
-function SuggestionChips({ onPick }) {
-    return (
-        <div className="flex w-full min-w-0 flex-wrap items-center justify-center gap-2">
-            {SUGGESTIONS.map((dish) => (
-                <button
-                    key={dish}
-                    type="button"
-                    onClick={() => onPick(dish)}
-                    className="rounded-full border border-white/70 bg-white/30 px-3 py-1.5 text-sm font-medium text-rose-900 shadow-lg shadow-rose-500/10 backdrop-blur-xl backdrop-saturate-150 transition duration-300 outline-none hover:-translate-y-0.5 hover:bg-white/50 hover:text-rose-600 hover:shadow-xl hover:shadow-rose-500/20 focus-visible:border-white/90 focus-visible:bg-white/50 focus-visible:ring-2 focus-visible:ring-rose-400/60 active:animate-liquid motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:animate-none sm:px-4 sm:text-base"
-                >
-                    {dish}
-                </button>
-            ))}
-        </div>
-    )
-}
+import CategoryList from '../components/CategoryList'
+import{ useSearchParams} from 'react-router-dom'
 
 // one quiet line of text, the only thing the states say in their own voice
 function StateNote({ tone = "neutral", children }) {
@@ -45,28 +24,29 @@ function Home() {
     const debouncedQuery = useDebounce(query,300)
     const {data,loading,error} = useFetch(debouncedQuery?searchUrl(debouncedQuery):null)
     const inputRef = useRef(null)
+    const [searchParams,setSearchParams] = useSearchParams()
+
+    const category = searchParams.get("category")
+
+    function selectCategory(name) {
+        if(name===category){
+            setSearchParams({})
+        }else{
+            setSearchParams({ category: name })
+        }
+    }
 
     useEffect(()=>{
         inputRef.current.focus()
     },[])
-
-    // a chip fills the field, so the search runs the usual debounced path
-    const pickSuggestion = (dish) => {
-        setQuery(dish)
-        inputRef.current?.focus()
-    }
 
     //Making Screen situations
 
     let content
 
     if(!debouncedQuery){
-        content = (
-            <div className="flex w-full min-w-0 flex-col items-center gap-3 text-center">
-                <StateNote>Not sure what to cook? Start with one of these</StateNote>
-                <SuggestionChips onPick={pickSuggestion} />
-            </div>
-        )
+        // nothing to show until there is a search
+        content = null
     }else if (loading) {
         // skeleton cards in the shape of the real ones
         content = (
@@ -97,9 +77,8 @@ function Home() {
         content = (
             <div className="flex w-full min-w-0 flex-col items-center gap-3 text-center">
                 <StateNote>
-                    Nothing matched “<span className="break-words font-semibold text-rose-900/80">{debouncedQuery}</span>”. Try one of these
+                    Nothing matched “<span className="break-words font-semibold text-rose-900/80">{debouncedQuery}</span>”. Try another search
                 </StateNote>
-                <SuggestionChips onPick={pickSuggestion} />
             </div>
         )
     }else{
@@ -137,7 +116,9 @@ function Home() {
                 />
             </div>
 
-            
+            <CategoryList selected={category} onSelect={selectCategory}/>
+
+
             {content}
         </div>
     )

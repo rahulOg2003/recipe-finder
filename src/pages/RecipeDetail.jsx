@@ -3,6 +3,8 @@ import {useFetch} from '../hooks/useFetch'
 import {recipeUrl} from '../api/recipes'
 import { getIngredients } from '../utils/getIngredients'
 
+import {useFavourites} from '../context/FavouritesContext'
+
 // back link reused by every non-happy-path state, so you are never stuck
 function BackLink() {
     return (
@@ -41,6 +43,8 @@ function RecipeDetail() {
     const {id} = useParams()
     const {data,loading,error} = useFetch(recipeUrl(id))
     const recipe = data?.meals?.[0]
+    // called before the early returns so the hook order never changes
+    const {isFavourite,addFavourite,removeFavourite} = useFavourites()
 
     if(loading){
         return (
@@ -79,6 +83,11 @@ function RecipeDetail() {
 
     const ingredients = getIngredients(recipe)
     const steps = recipe.strInstructions?.split(/\r?\n+/).filter(Boolean) ?? []
+    const saved = isFavourite(recipe.idMeal)
+    // store only what RecipeCard needs, so localStorage stays small
+    const toggleFavourite = () => saved
+        ? removeFavourite(recipe.idMeal)
+        : addFavourite({idMeal: recipe.idMeal, strMeal: recipe.strMeal, strMealThumb: recipe.strMealThumb})
 
     return(
         <div className="mx-auto flex w-full max-w-3xl min-w-0 flex-col gap-5 pb-8 sm:gap-7">
@@ -101,6 +110,21 @@ function RecipeDetail() {
                     </div>
                     <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-rose-950/70 via-rose-950/10 to-transparent" />
                     <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/20 via-transparent to-transparent" />
+
+                    {/* glass heart pinned top-right, same look as the one on RecipeCard */}
+                    <button
+                        type="button"
+                        onClick={toggleFavourite}
+                        aria-label={saved ? "Remove from favourites" : "Add to favourites"}
+                        aria-pressed={saved}
+                        className={`absolute right-3 top-3 grid size-10 place-items-center rounded-full border text-xl leading-none shadow-lg backdrop-blur-xl backdrop-saturate-150 transition duration-300 outline-none hover:scale-110 focus-visible:ring-2 focus-visible:ring-rose-400/60 active:animate-liquid motion-reduce:transition-none motion-reduce:hover:scale-100 motion-reduce:active:animate-none sm:right-4 sm:top-4 sm:size-12 sm:text-2xl ${
+                            saved
+                                ? "border-white/80 bg-white/60 text-rose-500 shadow-rose-500/30"
+                                : "border-white/60 bg-white/30 text-rose-900/70 shadow-rose-500/10 hover:bg-white/50 hover:text-rose-500"
+                        }`}
+                    >
+                        <span aria-hidden="true">{saved ? "♥" : "♡"}</span>
+                    </button>
 
                     <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-3 p-4 sm:p-6">
                         <h1 className="min-w-0 text-balance break-words text-xl font-extrabold tracking-tight text-white drop-shadow-md sm:text-4xl">
