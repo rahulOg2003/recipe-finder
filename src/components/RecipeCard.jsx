@@ -17,7 +17,7 @@ function RecipeCard({ meal }) {
 
             <Link
                 to={`/recipe/${meal.idMeal}`}
-                className="relative flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-white/60 bg-white/30 shadow-lg shadow-rose-500/10 backdrop-blur-xl backdrop-saturate-150 transition duration-300 outline-none hover:-translate-y-1 hover:bg-white/45 hover:shadow-xl hover:shadow-rose-500/20 focus-visible:border-white/80 focus-visible:bg-white/45 focus-visible:ring-2 focus-visible:ring-rose-400/60 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:rounded-2xl"
+                className="relative flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-white/60 bg-white/30 shadow-lg shadow-rose-500/10 backdrop-blur-xl backdrop-saturate-150 transition duration-300 outline-none hover:-translate-y-1 hover:bg-white/45 hover:shadow-xl hover:shadow-rose-500/20 focus-visible:border-white/80 focus-visible:bg-white/45 focus-visible:ring-2 focus-visible:ring-rose-400/60 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:rounded-2xl dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10 dark:focus-visible:border-white/20 dark:focus-visible:bg-white/10"
             >
                 
                 
@@ -33,10 +33,10 @@ function RecipeCard({ meal }) {
                 </div>
 
                 <div className="flex min-w-0 flex-1 flex-col gap-1 p-3 sm:p-4">
-                    <p className="line-clamp-2 text-balance text-sm font-semibold leading-snug tracking-tight text-rose-950 sm:text-base">
+                    <p className="line-clamp-2 text-balance text-sm font-semibold leading-snug tracking-tight text-rose-950 sm:text-base dark:text-rose-50">
                         {meal.strMeal}
                     </p>
-                    <span className="mt-auto text-xs font-medium text-rose-900/50 transition-colors duration-300 group-hover:text-rose-600 motion-reduce:transition-none">
+                    <span className="mt-auto text-xs font-medium text-rose-900/50 transition-colors duration-300 group-hover:text-rose-600 motion-reduce:transition-none dark:text-rose-100/50 dark:group-hover:text-rose-400">
                         View recipe →
                     </span>
                 </div>
@@ -49,8 +49,8 @@ function RecipeCard({ meal }) {
                 aria-pressed={saved}
                 className={`absolute right-2 top-2 z-10 grid size-10 place-items-center rounded-full border text-xl leading-none shadow-lg backdrop-blur-xl backdrop-saturate-150 transition duration-300 outline-none hover:scale-110 focus-visible:ring-2 focus-visible:ring-rose-400/60 active:animate-liquid motion-reduce:transition-none motion-reduce:hover:scale-100 motion-reduce:active:animate-none sm:right-3 sm:top-3 ${
                     saved
-                        ? "border-white/80 bg-white/60 text-rose-500 shadow-rose-500/30"
-                        : "border-white/60 bg-white/30 text-rose-900/70 shadow-rose-500/10 hover:bg-white/50 hover:text-rose-500"
+                        ? "border-white/80 bg-white/60 text-rose-500 shadow-rose-500/30 dark:border-white/20 dark:bg-white/15 dark:text-rose-400"
+                        : "border-white/60 bg-white/30 text-rose-900/70 shadow-rose-500/10 hover:bg-white/50 hover:text-rose-500 dark:border-white/10 dark:bg-white/5 dark:text-rose-100/70 dark:hover:bg-white/10 dark:hover:text-rose-400"
                 }`}
             >
                 <span aria-hidden="true">{saved ? "♥" : "♡"}</span>
