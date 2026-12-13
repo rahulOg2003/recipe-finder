@@ -1,16 +1,67 @@
-# React + Vite
+# FlavoursHub – Recipe Finder
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive recipe search app built with React. Search any dish, filter by category, open full recipes with ingredients and steps, and save your favourites. Supports dark and light themes.
 
-Currently, two official plugins are available:
+**Live demo:** https://recipe-finder-one-mauve.vercel.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+![FlavoursHub home page](./screenshots/home.png)
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Search with debounce** – results load 300 ms after you stop typing, so the API is not called on every keystroke
+- **Category filter** – pick a category (Beef, Chicken, Dessert...); the choice lives in the URL, so it survives refresh and the back button
+- **Recipe details** – ingredients with measures and step-by-step instructions
+- **Favourites** – save and remove recipes; saved in `localStorage`, so they stay after a reload
+- **Dark / light theme** – follows your system setting on first visit, then remembers your choice
+- **Loading, error and empty states** on every page
+- **Accessible** – labelled icon buttons, `aria-pressed` toggles, keyboard friendly
+- **Responsive** – checked down to 360 px wide
 
-## Expanding the ESLint configuration
+## Tech stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- React 19 + Vite
+- React Router (nested routes, `useParams`, `useSearchParams`)
+- Tailwind CSS v4
+- axios
+- [TheMealDB](https://www.themealdb.com/api.php) API
+
+## What I practised
+
+- **Custom hooks:** `useFetch` (with a stale-response guard so an old request can never overwrite a newer one), `useDebounce`, `useTheme`
+- **Context API:** `FavouritesContext` with a custom `useFavourites` hook
+- **State in the URL:** the selected category is kept in query params instead of component state
+- **Persistence:** `localStorage` with a lazy `useState` initializer
+- **Performance and quality:** Lighthouse on the production build scored 99 Performance, 100 Accessibility, 100 Best Practices, 91 SEO
+
+## Run it locally
+
+```bash
+git clone https://github.com/rahulOg2003/<your-repo-name>.git
+cd <your-repo-name>
+npm install
+npm run dev
+```
+
+Build for production:
+
+```bash
+npm run build
+npm run preview
+```
+
+## Project structure
+
+```
+src/
+  api/          axios client and endpoint helpers
+  components/   Layout, RecipeCard, CategoryList, ...
+  context/      FavouritesContext
+  hooks/        useFetch, useDebounce, useTheme
+  pages/        Home, RecipeDetail, Favourites
+  utils/        getIngredients, getInstructionSteps
+```
+
+## Notes
+
+- Favourites and theme are stored per browser, so they do not sync across devices.
+- `vercel.json` rewrites all paths to `index.html` so refreshing on `/recipe/:id` works.
