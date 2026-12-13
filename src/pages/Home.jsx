@@ -57,7 +57,7 @@ function Home() {
 
     if(!debouncedQuery && !category){
         // nothing to show until there is a search
-        content = (<p>Nothing to show</p>)
+        content = (<StateNote>Search for a dish or pick a category to start</StateNote>)
     }else if (loading) {
         // skeleton cards in the shape of the real ones
         content = (
@@ -105,6 +105,7 @@ function Home() {
     // centred search hero: heading + field sit together as one block
     return(
         <div className="flex flex-col items-center gap-4 py-6 text-center sm:gap-6 sm:py-12">
+            
             <h1 className="text-balance text-2xl font-extrabold tracking-tight text-rose-950 sm:text-4xl dark:text-rose-50">Home</h1>
 
             {/* glass search field: the group lets the icon + glow react to focus */}
